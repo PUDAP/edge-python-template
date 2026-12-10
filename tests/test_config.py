@@ -21,6 +21,12 @@ class ConfigTests(unittest.TestCase):
                     self.assertEqual(config.puda_e2e_key_file, key)
                     self.assertNotIn("PUDA_NATS_CA", os.environ)
                     self.assertNotIn("PUDA_E2E_KEY_FILE", os.environ)
+            env.write_text(base + "MACHINE_DESCRIPTION=Pump 2, bay 3, 5 mL syringe\n")
+            with patch.dict(main.Config.model_config, env_file=env):
+                self.assertEqual(main.load_config().machine_description, "Pump 2, bay 3, 5 mL syringe")
+            env.write_text(base)
+            with patch.dict(main.Config.model_config, env_file=env):
+                self.assertEqual(main.load_config().machine_description, "")
             with patch.dict(os.environ, PUDA_NATS_CA="/container/ca"):
                 with patch.dict(main.Config.model_config, env_file=env):
                     self.assertEqual(main.load_config().puda_nats_ca, "/container/ca")
