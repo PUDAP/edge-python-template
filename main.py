@@ -12,6 +12,7 @@ import time
 from pathlib import Path
 from pydantic_settings import BaseSettings, SettingsConfigDict
 from puda import EdgeNatsClient, EdgeRunner
+from puda.edge_runner import machine_description
 from driver import Driver
 
 
@@ -29,6 +30,8 @@ logger = logging.getLogger(__name__)
 class Config(BaseSettings):
     machine_id: str
     nats_servers: str
+    # Optional per-unit context, added after the driver class docstring summary
+    machine_description: str = ""
     # TODO: Replace with your driver's config fields (e.g. IP address, baud rate)
     device_port: str
     puda_nats_ca: str = ""
@@ -68,6 +71,7 @@ async def main():
     edge_nats_client = EdgeNatsClient(
         servers=config.nats_server_list,
         machine_id=config.machine_id,
+        description=" ".join(filter(None, [machine_description(driver), config.machine_description])),
         ca_file=config.puda_nats_ca,
         e2e_key_file=config.puda_e2e_key_file,
     )
