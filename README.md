@@ -35,7 +35,7 @@ Search the repo for every `TODO` marker and resolve each one — typically renam
 Add the machine driver source in `driver.py`. The driver must expose a class that `puda.EdgeRunner` can wrap.
 
 - Require `puda>=0.0.21` in `pyproject.toml` (already set in this template). Add other hardware dependencies as needed.
-- Put a one-sentence summary in the **class docstring**. `puda machine list` and `puda machine info` show that first paragraph as `description`, unless `MACHINE_DESCRIPTION` is set in `.env`.
+- Put a one-sentence summary in the **class docstring**. `puda machine list` and `puda machine info` show that first paragraph as `description`, followed by `MACHINE_DESCRIPTION` from `.env` if set.
 - Decorate every remotely callable method with `@command`. Undecorated methods are not advertised or callable. A driver with no `@command` methods fails at startup.
 - Parameters should be JSON primitives (`str`, `int`, `float`, `bool`, `dict`, `list`) rather than custom class instances.
 - Keep helpers private (`_name`). Raise on hardware failure. Returning `False` is still a successful PUDA response (`{"result": false}`).
@@ -79,7 +79,7 @@ Edit `.env` and fill in:
 
 - `MACHINE_ID` — machine identifier
 - `NATS_SERVERS` — comma-separated NATS server URLs
-- `MACHINE_DESCRIPTION` — optional one-sentence summary of this unit (which one, where, what is attached), shown by `puda machine list` and `info`. Leave it empty to use the driver class docstring; set it when several edges share one driver
+- `MACHINE_DESCRIPTION` — optional context for this unit (which one, where, what is attached), added after the driver class docstring summary in `puda machine list` and `info`. Use it to tell apart edges that share one driver
 - `PUDA_NATS_CA` and `PUDA_E2E_KEY_FILE` — optional CA and shared key file paths when NATS E2EE is set up
 - Any additional driver-specific variables
 
