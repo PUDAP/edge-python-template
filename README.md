@@ -1,5 +1,17 @@
 # edge-python-template
 
+> **Moved.** This template now lives in [PUDAP/puda `templates/edge/python`](https://github.com/PUDAP/puda/tree/main/templates/edge/python) and ships with each PUDA release, pinned to that release's Python SDK. Copy it from the release that matches your CLI:
+>
+> ```bash
+> V=$(puda --version | head -1)
+> mkdir -p edges/<machine_id>
+> curl -fsSL "https://github.com/PUDAP/puda/archive/refs/tags/v$V.tar.gz" \
+>   | tar -xz --strip-components=4 -C edges/<machine_id> "puda-$V/templates/edge/python"
+> ```
+>
+> This repository is archived. It stays as the template for PUDA 0.1.x (CLI 0.1.x, Python SDK 0.0.x).
+
+
 Template for a machine edge service in Python (PUDA CLI **v0.1.2**, Python SDK **0.0.18**). Use this to scaffold a new machine integration.
 
 ## Repo Structure
